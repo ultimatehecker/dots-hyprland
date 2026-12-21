@@ -31,6 +31,10 @@ hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.resize({ x = -100, y = 0, re
 hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.resize({ x = 0, y = 100, relative = true }), { repeating = true }, { description = "Increase window height with keyboard" })
 hl.bind(mainMod .. " + SHIFT + up", hl.dsp.window.resize({ x = 0, y = -100, relative = true }), { repeating = true }, { description = "Reduce window height with keyboard" })
 
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprshot -m region"), { description = "Capture a screenshot of a certain region" })
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("hyprshot -m output"), { description = "Capture a screenshot of an entire window" })
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("hyprshot -m window"), { description = "Capture a screenshot of an active window" })
+
 hl.bind(mainMod .. " + CTRL + R", hl.dsp.exec_cmd("hyprctl reload"), { description = "Reload Hyprland configuration" })
 
 -- Switch workspaces with mainMod + [0-9]
