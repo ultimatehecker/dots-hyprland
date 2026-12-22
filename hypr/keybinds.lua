@@ -7,9 +7,9 @@
 
 local mainMod = "SUPER"
 
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"), { description = "Open the application launcher" })
-hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("kitty"), { description = "Open the terminal" })
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"), { description = "Open the browser" })
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("hyprlauncher"), { description = "Open the application launcher" })
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("alacritty"), { description = "Open the terminal" })
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-browser"), { description = "Open the browser" })
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"), { description = "Open the file manager" })
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close the focused window" })
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
