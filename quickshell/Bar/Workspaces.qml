@@ -7,39 +7,23 @@ import Quickshell.Wayland
 ListView {
     id: strip
 
-    readonly property int cell: 36
+    readonly property int cell: Theme.workspaceWidth + Theme.workspaceSpacing
 
     height: Theme.barHeight
-
     orientation: ListView.Horizontal
-
-    clip: true
-
     boundsBehavior: Flickable.StopAtBounds
-
-    highlightMoveDuration: 130
-
-    model: Hyprland.workspaces.values
-        .filter(workspace => workspace.id > 0)
-        .sort((a, b) => a.id - b.id)
-
-    currentIndex: model.findIndex(
-        workspace => workspace.focused
-    )
+    clip: true
+    model: Hyprland.workspaces.values.filter(workspace => workspace.id > 0).sort((a, b) => a.id - b.id)
+    currentIndex: model.findIndex(workspace => workspace.focused)
 
     function reveal() {
         if (currentIndex >= 0 && width > 0) {
-            positionViewAtIndex(
-                currentIndex,
-                ListView.Contain
-            )
+            positionViewAtIndex(currentIndex, ListView.Contain)
         }
     }
 
     onWidthChanged: Qt.callLater(reveal)
-
     onCurrentIndexChanged: Qt.callLater(reveal)
-
     delegate: Item {
         id: ws
 
@@ -48,96 +32,63 @@ ListView {
         width: strip.cell
         height: strip.height
 
-        readonly property bool active:
-            modelData.focused
+        readonly property bool active: modelData.focused
+        readonly property int workspaceId: modelData.id
 
-        readonly property var win:
-            modelData.toplevels.values[0]
-
-        readonly property string app:
-            win?.wayland?.appId
-            || win?.lastIpcObject?.class
-            || ""
-
-        readonly property string icon:
-            app
-                ? DesktopEntries.heuristicLookup(app)?.icon || ""
-                : ""
+        readonly property var window: modelData.toplevels.values[0]
+        readonly property string application: window?.wayland?.appId || window?.lastIpcObject?.class || ""
+        readonly property string applicationIcon: application ? DesktopEntries.heuristicLookup(application)?.icon || "" : ""
+        readonly property bool useIcons: Theme.workspaceStyle === "icons"
+        readonly property bool useLetters: Theme.workspaceStyle === "letters"
 
         Rectangle {
             anchors.centerIn: parent
-
-            width: ws.active ? 27 : 32
-            height: 19
-
+            width: ws.active ? Theme.workspaceActiveWidth : Theme.workspaceWidth
+            height: Theme.workspaceHeight
             radius: height / 2
-
-            color: ws.active
-                ? Theme.accent
-                : hover.hovered
-                    ? Theme.hover
-                    : Theme.pill
+            color: ws.active ? Theme.accent : hover.hovered ? Theme.hover : Theme.pill
 
             Behavior on color {
                 ColorAnimation {
-                    duration: 120
+                    duration: 150
                 }
             }
 
             Behavior on width {
                 NumberAnimation {
-                    duration: 120
+                    duration: 180
+                    easing.type: Easing.OutCubic
                 }
             }
 
-            // Application icon
-
             Image {
-                id: logo
-
+                id: applicationImage
                 anchors.centerIn: parent
+                width: 18
+                height: 18
+                sourceSize: Qt.size(36, 36)
+                visible: ws.useIcons && !ws.active && status === Image.Ready
+                source: {
+                    if (!ws.useIcons || !ws.applicationIcon) return ""
+                    if (ws.applicationIcon.startsWith("/")) return "file://" + ws.applicationIcon
 
-                width: 14
-                height: 14
-
-                sourceSize: Qt.size(28, 28)
-
-                source: !ws.icon
-                    ? ""
-                    : ws.icon.startsWith("/")
-                        ? "file://" + ws.icon
-                        : Quickshell.iconPath(ws.icon, true)
-
-                visible: !Theme.letters
-                    && !ws.active
-                    && status === Image.Ready
+                    return Quickshell.iconPath(ws.applicationIcon, true)
+                }
             }
-
-            // Workspace letters or fallback identifier
 
             Text {
                 anchors.centerIn: parent
-
-                visible: Theme.letters
-                    || (!ws.active && !logo.visible)
-
-                text: Theme.letters && ws.modelData.id <= 10
-                    ? String.fromCharCode(64 + ws.modelData.id)
-                    : ws.modelData.id
-
-                color: ws.active
-                    ? Theme.background
-                    : Theme.text
-
+                visible: !ws.active && !applicationImage.visible
+                text: ws.useLetters && ws.workspaceId <= 10 ? String.fromCharCode(64 + ws.workspaceId) : String(ws.workspaceId)
                 font.family: Theme.font
-                font.pixelSize: 11
-                font.weight: Font.DemiBold
+                font.pixelSize: 14
+                font.weight: Font.Medium
+                color: Theme.text
             }
         }
 
         HoverHandler {
             id: hover
-
             cursorShape: Qt.PointingHandCursor
         }
 
