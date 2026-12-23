@@ -18,20 +18,20 @@
         },
         "separator": " \uf061\u001b[2C",
         "constants": [
-            "\u001b[s",                       // {$1}  - ANSI escape: save cursor position (ESC[s)
-            "\u001b[u\u001b[12C",             // {$2}  - ANSI escape: restore cursor to saved position (ESC[u) then//         ANSI escape: move cursor right 14 columns (ESC[14C)
-            "\u001b[38;2;230;138;66m",        // {$3}  - Gruvbox Orange Bright (#e68a42)
-            "\u001b[38;2;214;93;14m",         // {$4}  - Gruvbox Orange (#d65d0e)
-            "\u001b[38;2;240;192;64m",        // {$5}  - Gruvbox Yellow Bright (#f0c040)
-            "\u001b[38;2;215;153;33m",        // {$6}  - Gruvbox Yellow (#d79921)
-            "\u001b[38;2;106;181;184m",       // {$7}  - Gruvbox Blue Bright (#6ab5b8)
-            "\u001b[38;2;69;133;136m",        // {$8}  - Gruvbox Blue (#458588)
-            "\u001b[38;2;208;112;160m",       // {$9}  - Gruvbox Purple Bright (#d070a0)
-            "\u001b[38;2;177;98;134m",        // {$10} - Gruvbox Purple (#b16286)
-            "\u001b[38;2;196;195;48m",        // {$11} - Gruvbox Green Bright (#c4c330)
-            "\u001b[38;2;152;151;26m",        // {$12} - Gruvbox Green (#98971a)
-            "\u001b[38;2;139;192;140m",       // {$13} - Gruvbox Aqua Bright (#8bc08c)
-            "\u001b[38;2;104;157;106m"        // {$14} - Gruvbox Aqua (#689d6a)
+            "\u001b[s", // {$1}  - ANSI escape: save cursor position (ESC[s)
+            "\u001b[u\u001b[12C", // {$2}  - ANSI escape: restore cursor to saved position (ESC[u) then, ANSI escape: move cursor right 12 columns (ESC[12C)
+            "\u001b[38;2;230;138;66m", // {$3}  - Gruvbox Orange Bright (#e68a42)
+            "\u001b[38;2;214;93;14m", // {$4}  - Gruvbox Orange (#d65d0e)
+            "\u001b[38;2;240;192;64m", // {$5}  - Gruvbox Yellow Bright (#f0c040)
+            "\u001b[38;2;215;153;33m", // {$6}  - Gruvbox Yellow (#d79921)
+            "\u001b[38;2;106;181;184m", // {$7}  - Gruvbox Blue Bright (#6ab5b8)
+            "\u001b[38;2;69;133;136m", // {$8}  - Gruvbox Blue (#458588)
+            "\u001b[38;2;208;112;160m", // {$9}  - Gruvbox Purple Bright (#d070a0)
+            "\u001b[38;2;177;98;134m", // {$10} - Gruvbox Purple (#b16286)
+            "\u001b[38;2;196;195;48m", // {$11} - Gruvbox Green Bright (#c4c330)
+            "\u001b[38;2;152;151;26m", // {$12} - Gruvbox Green (#98971a)
+            "\u001b[38;2;139;192;140m", // {$13} - Gruvbox Aqua Bright (#8bc08c)
+            "\u001b[38;2;104;157;106m" // {$14} - Gruvbox Aqua (#689d6a)
         ],
         "brightColor": false
     },
@@ -68,13 +68,6 @@
             "type": "uptime",
             "key": "{$4}\u2570\u2500 {icon}  {$1}Uptime{$2}"
         },
-        {
-            "type": "command",
-            "keyIcon": "\uE760",
-            "key": "{$4}\u2570\u2500 {icon}  {$1}Starship{$2}",
-            "text": "starship --version | head -1 | awk '{print $2}'"
-        },
-        // Hardware section with Gruvbox Yellow theme
         {
             "type": "break"
         },
@@ -141,9 +134,5 @@
         {
             "type": "break"
         }
-        // {
-        //     "type": "colors",
-        //     "key": " "
-        // }
     ]
 }
