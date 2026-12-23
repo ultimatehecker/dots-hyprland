@@ -1,0 +1,82 @@
+{
+    "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "version": 4,
+    "final_space": true,
+    "palette": {
+        "text": "#F9F9F9",
+        "connector": "#A5D8FF",
+        "accent": "#BA0600",
+        "accentText": "#F9F9F9",
+        "background": "#071622",
+        "error": "#FB7185"
+    },
+
+    "blocks": [
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "newline": true,
+            "segments": [
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground": "p:connector",
+                    "template": "╭─ "
+                },
+                {
+                    "type": "session",
+                    "style": "plain",
+                    "foreground": "p:text",
+                    "template": "<b>{{ .UserName }}</b> "
+                },
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground": "p:text",
+                    "template": "\uf303 "
+                },
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground": "p:background",
+                    "background": "p:accent",
+                    "template": "\ue0b0"
+                },
+                {
+                    "type": "path",
+                    "style": "diamond",
+                    "foreground": "p:accentText",
+                    "background": "p:accent",
+                    "trailing_diamond": "\ue0b4",
+                    "template": " \uf07b {{ .Path }} ",
+                    "options": {
+                        "style": "folder",
+                        "home_icon": "~"
+                    }
+                }
+            ]
+        },
+        {
+            "type": "prompt",
+            "alignment": "left",
+            "newline": true,
+            "segments": [
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground": "p:connector",
+                    "template": "╰─ "
+                },
+                {
+                    "type": "text",
+                    "style": "plain",
+                    "foreground": "p:text",
+                    "foreground_templates": [
+                        "{{ if gt .Code 0 }}p:error{{ end }}"
+                    ],
+                    "template": "<b>>></b>"
+                }
+            ]
+        }
+    ]
+}
