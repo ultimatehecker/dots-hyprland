@@ -18,7 +18,7 @@ hl.on("hyprland.start", function ()
     -- Start hyprpaper for wallpaper management
     hl.exec_cmd("hyprpaper")
 
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("qs")
 
     hl.exec_cmd("swaync")
 end)
