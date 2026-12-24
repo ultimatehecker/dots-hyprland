@@ -61,7 +61,13 @@ ShellRoot {
                 	cursorShape: Qt.PointingHandCursor
             	}
 
-            	onClicked: Quickshell.execDetached(["hyprlauncher"])
+				onClicked: Quickshell.execDetached([
+					"rofi",
+    				"-show",
+    				"drun",
+    				"-config",
+    				Quickshell.env("HOME") + "/.config/rofi/launcher/config.rasi"
+				])
         	}
 
      		Workspaces {

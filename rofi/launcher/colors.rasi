@@ -1,0 +1,11 @@
+* {
+    bg: #0D0D0DBF;
+    surface: #FFFFFF0D;
+    clear: #00000000;
+    foreground: #E8E8E8;
+    muted: #A0A0A0;
+    selected-bg: #F2F2F2;
+    selected-fg: #121212;
+    accent: #FF3030;
+    outline: #FFFFFF48;
+}

@@ -1,0 +1,110 @@
+@import "colors.rasi"
+
+* {
+    font: "Inter 12";
+    background-color: @clear;
+    text-color: @foreground;
+    margin: 0px;
+    padding: 0px;
+    spacing: 0px;
+    border: 0px;
+}
+
+window {
+    width: 600px;
+    location: center;
+    anchor: center;
+    fullscreen: false;
+    background-color: @bg;
+    border: 1px;
+    border-color: @outline;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+mainbox {
+    orientation: vertical;
+    spacing: 14px;
+    children: [
+        inputbar,
+        listview
+    ];
+}
+
+inputbar {
+    orientation: horizontal;
+    spacing: 10px;
+    padding: 4px 8px 8px 8px;
+    children: [
+        prompt,
+        entry
+    ];
+}
+
+prompt {
+    font: "JetBrainsMono Nerd Font 13";
+    text-color: @foreground;
+    vertical-align: 0.5;
+}
+
+entry {
+    font: "Inter 12";
+    expand: true;
+    placeholder: "Search Apps";
+    placeholder-color: @muted;
+    text-color: @foreground;
+    cursor-color: @accent;
+    vertical-align: 0.5;
+}
+
+listview {
+    columns: 1;
+    lines: 7;
+    spacing: 4px;
+    fixed-height: true;
+    dynamic: false;
+    scrollbar: false;
+    cycle: true;
+}
+
+element {
+    orientation: horizontal;
+    padding: 10px 12px;
+    spacing: 14px;
+    border-radius: 7px;
+    background-color: @clear;
+    text-color: @foreground;
+    children: [
+        element-icon,
+        element-text
+    ];
+}
+
+element normal.normal {
+    background-color: @clear;
+    text-color: @foreground;
+}
+
+element alternate.normal {
+    background-color: @surface;
+    text-color: @foreground;
+}
+
+element selected {
+    background-color: @selected-bg;
+    text-color: @selected-fg;
+}
+
+element-icon {
+    size: 24px;
+    background-color: @clear;
+    vertical-align: 0.5;
+}
+
+element-text {
+    font: "Inter 12";
+    background-color: @clear;
+    text-color: inherit;
+    vertical-align: 0.5;
+    highlight: bold;
+}

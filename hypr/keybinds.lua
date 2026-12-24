@@ -1,4 +1,4 @@
--- -----------------------------------------------------
+-- ----------------------------------------------------
 -- Keybinds
 -- -----------------------------------------------------
 --
@@ -6,11 +6,15 @@
 --
 
 local mainMod = "SUPER"
+local terminal = "kitty"
+local launcher = "rofi -show drun -config ~/.config/rofi/launcher/config.rasi"
+local fileManager = "thunar"
+local browser = "zen-browser"
 
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("hyprlauncher"), { description = "Open the application launcher" })
-hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd("kitty"), { description = "Open the terminal" })
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-browser"), { description = "Open the browser" })
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"), { description = "Open the file manager" })
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(launcher), { description = "Open the application launcher" })
+hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(terminal), { description = "Open the terminal" })
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser), { description = "Open the browser" })
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), { description = "Open the file manager" })
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close the focused window" })
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { description = "Toggle Fullscreen" })

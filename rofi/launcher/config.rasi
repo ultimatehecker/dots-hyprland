@@ -1,0 +1,15 @@
+configuration {
+	modes: "drun";
+	show-icons: true;
+	icon-theme: "candy-icons";
+	terminal: "kitty";
+	matching: "fuzzy";
+	sort: true;
+	disable-history: true;
+	display-drun: " ";
+	drun-display-format: "{name} [<span size='small'><i>({generic})</i></span>]";
+	drun-use-desktop-cache: true;
+	click-to-exit: true;
+}
+
+@theme "style.rasi"
