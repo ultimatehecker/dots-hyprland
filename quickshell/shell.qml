@@ -5,75 +5,81 @@ import Quickshell
 import "Bar"
 
 ShellRoot {
-    PanelWindow {
-        id: bar
+	Variants {
+		model: Quickshell.screens
 
-        anchors {
-            top: true
-            left: true
-            right: true
-        }
+		PanelWindow {
+			required property var modelData
+			screen: modelData
 
-        implicitHeight: Theme.barHeight
-        exclusiveZone: Theme.barHeight
-        color: Theme.background
+        	id: bar
+        	anchors {
+            	top: true
+            	left: true
+            	right: true
+        	}
 
-        Rectangle {
-            anchors.fill: parent
-            color: Theme.background
-            border.width: Theme.barBorderWidth
-            border.color: Theme.barBorder
-        }
+        	implicitHeight: Theme.barHeight
+        	exclusiveZone: Theme.barHeight
+        	color: Theme.background
 
-        Controls.Button {
-            id: launcher
-            width: Theme.launcherSize
-            height: Theme.launcherSize
-            anchors.left: parent.left
-            anchors.leftMargin: Theme.launcherMargin
-            anchors.verticalCenter: parent.verticalCenter
-            hoverEnabled: true
-            padding: 0
-            display: Controls.AbstractButton.IconOnly
-            icon.source: "file:///usr/share/pixmaps/archlinux-logo.svg"
-            icon.width: Theme.launcherIconSize
-            icon.height: Theme.launcherIconSize
-            icon.color: Theme.text
-            background: Rectangle {
-                radius: height / 2
-                color: launcher.hovered ? Theme.statusHover : Theme.statusBackground
-                border.width: 1
-                border.color: Theme.statusBorder
+        	Rectangle {
+            	anchors.fill: parent
+            	color: Theme.background
+            	border.width: Theme.barBorderWidth
+            	border.color: Theme.barBorder
+        	}
 
-                Behavior on color {
-                    ColorAnimation {
-                        duration: 150
-                    }
-                }
-            }
+        	Controls.Button {
+            	id: launcher
+            	width: Theme.launcherSize
+            	height: Theme.launcherSize
+            	anchors.left: parent.left
+            	anchors.leftMargin: Theme.launcherMargin
+            	anchors.verticalCenter: parent.verticalCenter
+            	hoverEnabled: true
+            	padding: 0
+            	display: Controls.AbstractButton.IconOnly
+            	icon.source: "file:///usr/share/pixmaps/archlinux-logo.svg"
+            	icon.width: Theme.launcherIconSize
+            	icon.height: Theme.launcherIconSize
+            	icon.color: Theme.text
+            	background: Rectangle {
+                	radius: height / 2
+                	color: launcher.hovered ? Theme.statusHover : Theme.statusBackground
+                	border.width: 1
+                	border.color: Theme.statusBorder
 
-            HoverHandler {
-                cursorShape: Qt.PointingHandCursor
-            }
+                	Behavior on color {
+                    	ColorAnimation {
+                        	duration: 150
+                    	}
+                	}
+            	}
 
-            onClicked: Quickshell.execDetached(["hyprlauncher"])
-        }
+            	HoverHandler {
+                	cursorShape: Qt.PointingHandCursor
+            	}
 
-        Workspaces {
-            id: spaces
-            anchors.centerIn: parent
+            	onClicked: Quickshell.execDetached(["hyprlauncher"])
+        	}
 
-            readonly property real available: bar.width - 2 * (status.width + 20)
+     		Workspaces {
+            	id: spaces
+            	anchors.centerIn: parent
 
-            width: cell * Math.max(0, Math.min(count, Math.floor(available / cell)))
-        }
+            	readonly property real available: bar.width - 2 * (status.width + 20)
 
-        Status {
-            id: status
-            anchors.right: parent.right
-            anchors.rightMargin: 6
-            anchors.verticalCenter: parent.verticalCenter
-            panel: bar
-        }
-    }
+            	width: cell * Math.max(0, Math.min(count, Math.floor(available / cell)))
+        	}
+
+        	Status {
+            	id: status
+            	anchors.right: parent.right
+            	anchors.rightMargin: 6
+            	anchors.verticalCenter: parent.verticalCenter
+            	panel: bar
+        	}
+    	}
+	}	
 }
