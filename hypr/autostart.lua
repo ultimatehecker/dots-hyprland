@@ -18,7 +18,9 @@ hl.on("hyprland.start", function ()
     -- Start hyprpaper for wallpaper management
     hl.exec_cmd("hyprpaper")
 
+	-- Start quickshell for all custom UI elements
     hl.exec_cmd("qs")
 
+	-- Start notification daemon
     hl.exec_cmd("swaync")
 end)
