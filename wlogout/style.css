@@ -1,0 +1,54 @@
+window {
+    background-color: rgba(13, 13, 13, 0.65);
+}
+
+button {
+    background-color: rgba(30, 30, 32, 0.80);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+
+    border: none;
+    border-radius: 10px;
+
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+
+    transition: background-color 200ms ease;
+}
+
+button:hover,
+button:focus {
+    background-color: rgba(255, 0, 0, 0.92);
+}
+
+#lock {
+    color: #ffffff;
+    background-image: -gtk-recolor(url("icons/lock-symbolic.svg"));
+}
+
+#hibernate {
+    color: #ffffff;
+    background-image: -gtk-recolor(url("icons/hibernate-symbolic.svg"));
+}
+
+#logout {
+    color: #ffffff;
+    background-image: -gtk-recolor(url("icons/logout-symbolic.svg"));
+}
+
+#shutdown {
+    color: #ffffff;
+    background-image: -gtk-recolor(url("icons/shutdown-symbolic.svg"));
+}
+
+#suspend {
+    color: #ffffff;
+    background-image: -gtk-recolor(url("icons/suspend-symbolic.svg"));
+}
+
+#reboot {
+    color: #ffffff;
+    background-image: -gtk-recolor(url("icons/reboot-symbolic.svg"));
+}
