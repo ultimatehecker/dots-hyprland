@@ -23,3 +23,11 @@ hl.monitor({
 	scale = 1.0,
 	vrr = 1
 })
+
+hl.monitor({
+	output = "DP-3",
+	mode = "1920x1080@144.00",
+	position = "2560x0",
+	scale = 1,
+	vrr = 1
+})
