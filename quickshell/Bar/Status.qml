@@ -157,11 +157,6 @@ Row {
             TapHandler {
                 onTapped: Quickshell.execDetached(["swaync-client", "-t"])
             }
-
-            TapHandler {
-                acceptedButtons: Qt.RightButton
-                onTapped: Quickshell.execDetached(["swaync-client", "-d"])
-            }
         }
     }
 
