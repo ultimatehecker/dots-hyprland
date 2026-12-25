@@ -13,7 +13,7 @@ hl.monitor({
     mode = "3840x2160@160.00",
     position = "0x0",
     scale = 1.5,
-    vrr = 1
+    vrr = 0
 })
 
 hl.monitor({
@@ -21,7 +21,7 @@ hl.monitor({
 	mode = "1920x1080@144.00",
 	position = "2560x0",
 	scale = 1.0,
-	vrr = 1
+	vrr = 0
 })
 
 hl.monitor({
@@ -29,5 +29,5 @@ hl.monitor({
 	mode = "1920x1080@144.00",
 	position = "2560x0",
 	scale = 1,
-	vrr = 1
+	vrr = 0
 })

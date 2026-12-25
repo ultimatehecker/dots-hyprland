@@ -6,9 +6,6 @@
 --
 
 hl.on("hyprland.start", function () 
-    -- Load cursor
-    hl.exec_cmd("hyprctl setcursor aosp 22")
-    
     -- Start polkit daemon
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 
@@ -17,6 +14,9 @@ hl.on("hyprland.start", function ()
 
     -- Start hyprpaper for wallpaper management
     hl.exec_cmd("hyprpaper")
+
+	-- Start hypridle daemon for locking and hibernating
+	hl.exec_cmd("hypridle")
 
 	-- Start quickshell for all custom UI elements
     hl.exec_cmd("qs")
