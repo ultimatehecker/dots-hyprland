@@ -20,7 +20,8 @@ require('mason-lspconfig').setup({
 		'lua_ls', -- Lua
 		'pyright', -- Python
 		'bashls', -- Bash
-		'jdtls', -- Java
+		--'jdtls', -- Java
+		'cssls', -- CSS
 	},
 })
 
