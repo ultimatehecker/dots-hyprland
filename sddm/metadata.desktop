@@ -1,0 +1,10 @@
+[SddmGreeterTheme]
+Name=Hecker
+Description=Minimal login screen
+Author=Hecker
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+Theme-Id=hecker
+Theme-API=2.0
+QtVersion=6
